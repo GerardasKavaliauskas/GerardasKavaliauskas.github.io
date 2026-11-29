@@ -1648,6 +1648,28 @@ section,
   color: color-mix(in srgb, var(--accent-color), transparent 25%);
 }
 
+.services .service-media video,
+.services .service-media iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background-color: var(--surface-color);
+  object-fit: contain;
+}
+
+.services .service-media audio {
+  display: block;
+  width: 100%;
+}
+
+.services .media-credit {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  color: color-mix(in srgb, var(--default-color), transparent 20%);
+}
+
 @media (max-width: 767.98px) {
   .services .service-item {
     padding: 1.5rem;
