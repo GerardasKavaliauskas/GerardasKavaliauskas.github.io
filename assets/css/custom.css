@@ -467,6 +467,36 @@ button:focus-visible {
   color: #075c56;
 }
 
+.skill-progress .skill-card[draggable="true"] {
+  cursor: grab;
+}
+
+.skill-progress .skill-card[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.skill-progress .skill-card:focus-visible,
+.skill-progress .skill-card.is-keyboard-dragging {
+  outline: 3px solid #d28a3b;
+  outline-offset: 3px;
+}
+
+.skill-progress .skill-card.is-dragging {
+  opacity: 0.45;
+}
+
+.skill-progress .skill-column.is-drop-target {
+  border-color: var(--accent-color);
+  background: #d7ebe5;
+  box-shadow: 0 0 0 3px rgba(8, 124, 114, 0.12);
+}
+
+.skill-progress .skill-board-help {
+  margin: 0.85rem 0 0;
+  color: #53676b;
+  font-size: 0.9rem;
+}
+
 .skill-progress .skill-card > p {
   margin: 0.65rem 0;
   color: #53676b;
