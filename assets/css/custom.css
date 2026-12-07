@@ -484,6 +484,82 @@ button:focus-visible {
   font-weight: 700;
 }
 
+.about .profile-figure {
+  position: relative;
+  isolation: isolate;
+}
+
+.about .about-shape {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.about .about-shape-circle {
+  top: 0.25rem;
+  left: 0.5rem;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  border: 0.75rem solid rgba(8, 124, 114, 0.22);
+  border-radius: 50%;
+  animation: about-shape-float 5s ease-in-out infinite;
+}
+
+.about .about-shape-triangle {
+  left: 0.25rem;
+  bottom: 0.25rem;
+  width: 5rem;
+  aspect-ratio: 1;
+  background: rgba(210, 138, 59, 0.78);
+  clip-path: polygon(50% 0, 0 100%, 100% 100%);
+  animation: about-shape-rotate 9s ease-in-out infinite;
+}
+
+.about .profile-figure .profile-photo {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes about-shape-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-0.8rem);
+  }
+}
+
+@keyframes about-shape-rotate {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(0.82);
+  }
+}
+
+#services {
+  background: linear-gradient(125deg, #e3eee9, #f2e8d9, #d9eae7, #eee6f0);
+  background-size: 300% 300%;
+  animation: services-gradient-shift 18s ease-in-out infinite;
+}
+
+@keyframes services-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
 #services .row.gy-4.mt-3 > .col-md-6 > ul,
 #services .row.gy-4.mt-3 > .col-md-6 > ol {
   margin: 1rem 0;
@@ -634,5 +710,16 @@ button:focus-visible {
   .skill-progress .level-progress-heading {
     flex-direction: column;
     gap: 0.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about .about-shape,
+  #services {
+    animation: none;
+  }
+
+  #services {
+    background-position: 50% 50%;
   }
 }
